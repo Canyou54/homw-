@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 نظام مواد البناء - لوحة الإدارة</title>
+    
+    <!-- المكتبات الأساسية -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #10b981;  /* أخضر */
+            --primary-dark: #059669;
+            --primary-light: #34d399;
+            --bg-color: #f8fafc;       /* أبيض */
+            --text-color: #1e293b;
+            --sidebar-bg: #ffffff;
+            --card-bg: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+        }
+        
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-header {
+            padding: 25px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+        }
+        
+        .sidebar-header .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sidebar-menu {
+            padding: 20px 0;
+            height: calc(100vh - 200px);
+            overflow-y: auto;
+        }
+        
+        .nav-item {
+            margin: 5px 15px;
+        }
+        
+        .nav-link {
+            color: #64748b;
+            padding: 12px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background: var(--primary-color);
+            color: white;
+            transform: translateX(-5px);
+        }
+        
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            margin-right: 280px;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .top-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .search-box {
+            position: relative;
+            width: 300px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        
+        .search-box input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            outline: none;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        /* ========== CARDS ========== */
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--primary-color);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card .icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .stat-card .icon i {
+            font-size: 24px;
+            color: var(--primary-color);
+        }
+        
+        /* ========== TABLES ========== */
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .table-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .table-custom {
+            margin: 0;
+        }
+        
+        .table-custom thead {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+        }
+        
+        .table-custom th {
+            border: none;
+            padding: 15px;
+            font-weight: 600;
+        }
+        
+        .table-custom tbody tr {
+            transition: all 0.3s ease;
+        }
+        
+        .table-custom tbody tr:hover {
+            background-color: rgba(16, 185, 129, 0.05);
+        }
+        
+        /* ========== BADGES ========== */
+        .badge-admin {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+        
+        .badge-manager {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+        
+        .badge-employee {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+        
+        .badge-user {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+        }
+        
+        /* ========== BUTTONS ========== */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border: none;
+            padding: 10px 25px;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* ========== MODALS ========== */
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border-radius: 15px 15px 0 0;
+            padding: 20px 30px;
+            border: none;
+        }
+        
+        .modal-title {
+            font-weight: 600;
+        }
+        
+        /* ========== FORMS ========== */
+        .form-control, .form-select {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+        
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(100%);
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-right: 0;
+            }
+            .top-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .search-box {
+                width: 100%;
+            }
+        }
+        
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        /* ========== CHIPS ========== */
+        .role-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        /* ========== PAGINATION ========== */
+        .pagination-custom .page-link {
+            border: none;
+            color: #64748b;
+            margin: 0 5px;
+            border-radius: 10px;
+        }
+        
+        .pagination-custom .page-item.active .page-link {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+        }
+        
+        /* ========== TOGGLE SWITCH ========== */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #e2e8f0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== SIDEBAR ========== -->
+    <nav class="sidebar">
+        <!-- Sidebar Header -->
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-hard-hat"></i>
+                <span>بناء Pro</span>
+            </div>
+            <small class="text-white opacity-75">لوحة التحكم الإدارية</small>
+        </div>
+        
+        <!-- User Info -->
+        <div class="px-3 py-4 border-bottom">
+            <div class="d-flex align-items-center gap-3">
+                <div class="user-avatar">
+                    MA
+                </div>
+                <div>
+                    <h6 class="mb-0">محمد أحمد</h6>
+                    <small class="text-muted">مدير النظام</small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sidebar Menu -->
+        <div class="sidebar-menu">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>لوحة التحكم</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#users-section">
+                        <i class="fas fa-users-cog"></i>
+                        <span>إدارة المستخدمين</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-boxes"></i>
+                        <span>المنتجات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>المبيعات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-chart-line"></i>
+                        <span>التقارير</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="fas fa-cog"></i>
+                        <span>الإعدادات</span>
+                    </a>
+                </li>
+                <li class="nav-item mt-4">
+                    <a class="nav-link text-danger" href="#">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>تسجيل الخروج</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div>
+                <h4 class="mb-0">مرحباً بك، محمد 👋</h4>
+                <small class="text-muted">لوحة التحكم الإدارية لنظام مواد البناء</small>
+            </div>
+            
+            <div class="d-flex align-items-center gap-4">
+                <div class="search-box">
+                    <input type="text" placeholder="بحث...">
+                    <i class="fas fa-search position-absolute" style="left: 20px; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                </div>
+                
+                <button class="btn btn-primary" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-4 fade-in" style="animation-delay: 0.1s;">
+                <div class="stat-card">
+                    <div class="icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 id="totalUsers">0</h3>
+                    <p class="text-muted mb-0">إجمالي المستخدمين</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4 fade-in" style="animation-delay: 0.2s;">
+                <div class="stat-card">
+                    <div class="icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3 id="adminsCount">0</h3>
+                    <p class="text-muted mb-0">مديرون</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4 fade-in" style="animation-delay: 0.3s;">
+                <div class="stat-card">
+                    <div class="icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 id="managersCount">0</h3>
+                    <p class="text-muted mb-0">مدراء أقسام</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4 fade-in" style="animation-delay: 0.4s;">
+                <div class="stat-card">
+                    <div class="icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3 id="activeUsers">0</h3>
+                    <p class="text-muted mb-0">نشطين الآن</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- إدارة المستخدمين -->
+        <div class="row mb-4" id="users-section">
+            <div class="col-12">
+                <div class="table-container fade-in" style="animation-delay: 0.5s;">
+                    <!-- Table Header -->
+                    <div class="table-header">
+                        <div>
+                            <h5 class="mb-0"><i class="fas fa-users-cog me-2"></i>إدارة المستخدمين</h5>
+                            <small class="text-muted">إدارة صلاحيات وأدوار المستخدمين</small>
+                        </div>
+                        <button class="btn btn-primary" onclick="openAddUserModal()">
+                            <i class="fas fa-user-plus me-2"></i>إضافة مستخدم
+                        </button>
+                    </div>
+                    
+                    <!-- Users Table -->
+                    <div class="table-responsive">
+                        <table class="table table-custom table-hover">
+                            <thead>
+                                <tr>
+                                    <th width="50">#</th>
+                                    <th>المستخدم</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>رقم الهاتف</th>
+                                    <th>الدور</th>
+                                    <th>الحالة</th>
+                                    <th>تاريخ الإنضمام</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTable">
+                                <!-- سيتم ملؤها بالجافاسكريبت -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="p-3 border-top">
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination pagination-custom justify-content-center mb-0">
+                                <li class="page-item"><a class="page-link" href="#">السابق</a></li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item"><a class="page-link" href="#">التالي</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الأدوار والصلاحيات -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="table-container fade-in" style="animation-delay: 0.6s;">
+                    <div class="table-header">
+                        <h5 class="mb-0"><i class="fas fa-user-tag me-2"></i>الأدوار والصلاحيات</h5>
+                    </div>
+                    
+                    <div class="p-4">
+                        <div class="row">
+                            <!-- Admin Role -->
+                            <div class="col-md-3 mb-4">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body text-center">
+                                        <div class="role-chip badge-admin mx-auto mb-3">
+                                            <i class="fas fa-crown"></i>
+                                            <span>مدير عام</span>
+                                        </div>
+                                        <h5 class="card-title">صلاحيات كاملة</h5>
+                                        <p class="card-text text-muted small">
+                                            • إدارة جميع المستخدمين<br>
+                                            • تعديل النظام بالكامل<br>
+                                            • الوصول لجميع الصفحات<br>
+                                            • إنشاء التقارير<br>
+                                            • التحكم في الصلاحيات
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Manager Role -->
+                            <div class="col-md-3 mb-4">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body text-center">
+                                        <div class="role-chip badge-manager mx-auto mb-3">
+                                            <i class="fas fa-user-tie"></i>
+                                            <span>مدير قسم</span>
+                                        </div>
+                                        <h5 class="card-title">صلاحيات إدارية</h5>
+                                        <p class="card-text text-muted small">
+                                            • إدارة المستخدمين في القسم<br>
+                                            • عرض التقارير<br>
+                                            • إضافة وتعديل المنتجات<br>
+                                            • إدارة المبيعات<br>
+                                            • لا يمكن حذف المستخدمين
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Employee Role -->
+                            <div class="col-md-3 mb-4">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body text-center">
+                                        <div class="role-chip badge-employee mx-auto mb-3">
+                                            <i class="fas fa-user-check"></i>
+                                            <span>موظف</span>
+                                        </div>
+                                        <h5 class="card-title">صلاحيات محدودة</h5>
+                                        <p class="card-text text-muted small">
+                                            • إضافة المبيعات فقط<br>
+                                            • عرض المنتجات<br>
+                                            • لا يمكن التعديل<br>
+                                            • لا يمكن الحذف<br>
+                                            • صلاحيات قراءة فقط للإعدادات
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- User Role -->
+                            <div class="col-md-3 mb-4">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body text-center">
+                                        <div class="role-chip badge-user mx-auto mb-3">
+                                            <i class="fas fa-user"></i>
+                                            <span>مستخدم عادي</span>
+                                        </div>
+                                        <h5 class="card-title">صلاحيات أساسية</h5>
+                                        <p class="card-text text-muted small">
+                                            • عرض المنتجات فقط<br>
+                                            • لا يمكن التعديل<br>
+                                            • لا يمكن الحذف<br>
+                                            • صلاحيات محدودة جداً<br>
+                                            • مناسب للعملاء
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MODALS ========== -->
+    
+    <!-- Modal إضافة مستخدم -->
+    <div class="modal fade" id="addUserModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-user-plus me-2"></i>إضافة مستخدم جديد</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addUserForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">الاسم الكامل</label>
+                                <input type="text" class="form-control" id="userName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">البريد الإلكتروني</label>
+                                <input type="email" class="form-control" id="userEmail" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">رقم الهاتف</label>
+                                <input type="tel" class="form-control" id="userPhone" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">الدور الوظيفي</label>
+                                <select class="form-select" id="userRole" required>
+                                    <option value="">اختر الدور...</option>
+                                    <option value="admin">مدير عام</option>
+                                    <option value="manager">مدير قسم</option>
+                                    <option value="employee">موظف</option>
+                                    <option value="user">مستخدم عادي</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">كلمة المرور</label>
+                                <input type="password" class="form-control" id="userPassword" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">تأكيد كلمة المرور</label>
+                                <input type="password" class="form-control" id="userConfirmPassword" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">الصلاحيات الإضافية</label>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="permissionProducts">
+                                        <label class="form-check-label" for="permissionProducts">
+                                            إدارة المنتجات
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="permissionSales">
+                                        <label class="form-check-label" for="permissionSales">
+                                            إدارة المبيعات
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="permissionReports">
+                                        <label class="form-check-label" for="permissionReports">
+                                            عرض التقارير
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="addNewUser()">
+                        <i class="fas fa-save me-2"></i>حفظ المستخدم
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal تعديل المستخدم -->
+    <div class="modal fade" id="editUserModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-user-edit me-2"></i>تعديل بيانات المستخدم</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="editUserModalBody">
+                    <!-- سيتم ملؤها بالجافاسكريبت -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- المكتبات الجافاسكريبت -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+        // بيانات المستخدمين
+        let users = [
+            {
+                id: 1,
+                name: "أحمد محمود",
+                email: "ahmed@construction.com",
+                phone: "01012345678",
+                role: "admin",
+                status: "active",
+                joinDate: "2024-01-15",
+                avatar: "AM",
+                permissions: ["all"]
+            },
+            {
+                id: 2,
+                name: "مريم خالد",
+                email: "mariam@construction.com",
+                phone: "01087654321",
+                role: "manager",
+                status: "active",
+                joinDate: "2024-02-20",
+                avatar: "مخ",
+                permissions: ["products", "sales", "reports"]
+            },
+            {
+                id: 3,
+                name: "علي حسن",
+                email: "ali@construction.com",
+                phone: "01011223344",
+                role: "employee",
+                status: "active",
+                joinDate: "2024-03-10",
+                avatar: "عح",
+                permissions: ["sales"]
+            },
+            {
+                id: 4,
+                name: "سارة محمد",
+                email: "sara@construction.com",
+                phone: "01055667788",
+                role: "user",
+                status: "inactive",
+                joinDate: "2024-03-25",
+                avatar: "سم",
+                permissions: []
+            },
+            {
+                id: 5,
+                name: "خالد عمر",
+                email: "khaled@construction.com",
+                phone: "01099887766",
+                role: "manager",
+                status: "active",
+                joinDate: "2024-04-01",
+                avatar: "خع",
+                permissions: ["products", "reports"]
+            }
+        ];
+
+        // تهيئة AOS
+        AOS.init();
+
+        // تحميل المستخدمين عند بدء التشغيل
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUsers();
+            updateStatistics();
+        });
+
+        // تحميل جدول المستخدمين
+        function loadUsers() {
+            const table = document.getElementById('usersTable');
+            table.innerHTML = '';
+            
+            users.forEach((user, index) => {
+                const roleBadge = getRoleBadge(user.role);
+                const statusBadge = user.status === 'active' 
+                    ? '<span class="badge bg-success">نشط</span>' 
+                    : '<span class="badge bg-danger">غير نشط</span>';
+                
+                const row = `
+                    <tr>
+                        <td>${user.id}</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="user-avatar">
+                                    ${user.avatar}
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">${user.name}</h6>
+                                    <small class="text-muted">ID: USER${user.id.toString().padStart(3, '0')}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${user.email}</td>
+                        <td>${user.phone}</td>
+                        <td>${roleBadge}</td>
+                        <td>${statusBadge}</td>
+                        <td>${user.joinDate}</td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-primary" onclick="editUser(${user.id})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-outline-success" onclick="toggleUserStatus(${user.id})">
+                                    <i class="fas fa-power-off"></i>
+                                </button>
+                                <button class="btn btn-outline-danger" onclick="deleteUser(${user.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                                <button class="btn btn-outline-info" onclick="viewUserDetails(${user.id})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                table.innerHTML += row;
+            });
+        }
+
+        // الحصول على شارة الدور
+        function getRoleBadge(role) {
+            switch(role) {
+                case 'admin':
+                    return '<span class="badge-admin role-chip"><i class="fas fa-crown"></i> مدير عام</span>';
+                case 'manager':
+                    return '<span class="badge-manager role-chip"><i class="fas fa-user-tie"></i> مدير قسم</span>';
+                case 'employee':
+                    return '<span class="badge-employee role-chip"><i class="fas fa-user-check"></i> موظف</span>';
+                case 'user':
+                    return '<span class="badge-user role-chip"><i class="fas fa-user"></i> مستخدم عادي</span>';
+                default:
+                    return '<span class="badge bg-secondary">غير محدد</span>';
+            }
+        }
+
+        // تحديث الإحصائيات
+        function updateStatistics() {
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('adminsCount').textContent = users.filter(u => u.role === 'admin').length;
+            document.getElementById('managersCount').textContent = users.filter(u => u.role === 'manager').length;
+            document.getElementById('activeUsers').textContent = users.filter(u => u.status === 'active').length;
+        }
+
+        // فتح مودال إضافة مستخدم
+        function openAddUserModal() {
+            const modal = new bootstrap.Modal(document.getElementById('addUserModal'));
+            modal.show();
+        }
+
+        // إضافة مستخدم جديد
+        function addNewUser() {
+            const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
+            const phone = document.getElementById('userPhone').value;
+            const role = document.getElementById('userRole').value;
+            const password = document.getElementById('userPassword').value;
+            const confirmPassword = document.getElementById('userConfirmPassword').value;
+            
+            if(!name || !email || !phone || !role || !password) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'بيانات ناقصة',
+                    text: 'يرجى ملء جميع الحقول المطلوبة'
+                });
+                return;
+            }
+            
+            if(password !== confirmPassword) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'كلمة المرور غير متطابقة',
+                    text: 'يرجى التأكد من تطابق كلمتي المرور'
+                });
+                return;
+            }
+            
+            // جمع الصلاحيات
+            const permissions = [];
+            if(document.getElementById('permissionProducts').checked) permissions.push('products');
+            if(document.getElementById('permissionSales').checked) permissions.push('sales');
+            if(document.getElementById('permissionReports').checked) permissions.push('reports');
+            
+            // إنشاء مستخدم جديد
+            const newUser = {
+                id: users.length + 1,
+                name: name,
+                email: email,
+                phone: phone,
+                role: role,
+                status: 'active',
+                joinDate: new Date().toISOString().split('T')[0],
+                avatar: getInitials(name),
+                permissions: permissions
+            };
+            
+            users.push(newUser);
+            loadUsers();
+            updateStatistics();
+            
+            // إغلاق المودال
+            bootstrap.Modal.getInstance(document.getElementById('addUserModal')).hide();
+            
+            // إعادة تعيين النموذج
+            document.getElementById('addUserForm').reset();
+            
+            // إظهار رسالة نجاح
+            Swal.fire({
+                icon: 'success',
+                title: 'تمت العملية',
+                text: 'تم إضافة المستخدم بنجاح',
+                timer: 2000,
+                showConfirmButton: false
+            });
+        }
+
+        // تعديل مستخدم
+        function editUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if(!user) return;
+            
+            const modalBody = `
+                <form id="editUserForm${userId}">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">الاسم الكامل</label>
+                            <input type="text" class="form-control" value="${user.name}" id="editUserName${userId}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">البريد الإلكتروني</label>
+                            <input type="email" class="form-control" value="${user.email}" id="editUserEmail${userId}" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">رقم الهاتف</label>
+                            <input type="tel" class="form-control" value="${user.phone}" id="editUserPhone${userId}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">الدور الوظيفي</label>
+                            <select class="form-select" id="editUserRole${userId}" required>
+                                <option value="admin" ${user.role === 'admin' ? 'selected' : ''}>مدير عام</option>
+                                <option value="manager" ${user.role === 'manager' ? 'selected' : ''}>مدير قسم</option>
+                                <option value="employee" ${user.role === 'employee' ? 'selected' : ''}>موظف</option>
+                                <option value="user" ${user.role === 'user' ? 'selected' : ''}>مستخدم عادي</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">الحالة</label>
+                            <select class="form-select" id="editUserStatus${userId}">
+                                <option value="active" ${user.status === 'active' ? 'selected' : ''}>نشط</option>
+                                <option value="inactive" ${user.status === 'inactive' ? 'selected' : ''}>غير نشط</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">كلمة المرور (اختياري)</label>
+                            <input type="password" class="form-control" id="editUserPassword${userId}" placeholder="اتركه فارغاً للحفاظ على نفس كلمة المرور">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">الصلاحيات</label>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="editPermissionProducts${userId}" ${user.permissions.includes('products') ? 'checked' : ''}>
+                                    <label class="form-check-label" for="editPermissionProducts${userId}">
+                                        إدارة المنتجات
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="editPermissionSales${userId}" ${user.permissions.includes('sales') ? 'checked' : ''}>
+                                    <label class="form-check-label" for="editPermissionSales${userId}">
+                                        إدارة المبيعات
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="editPermissionReports${userId}" ${user.permissions.includes('reports') ? 'checked' : ''}>
+                                    <label class="form-check-label" for="editPermissionReports${userId}">
+                                        عرض التقارير
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveUserChanges(${userId})">
+                        <i class="fas fa-save me-2"></i>حفظ التغييرات
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('editUserModalBody').innerHTML = modalBody;
+            const modal = new bootstrap.Modal(document.getElementById('editUserModal'));
+            modal.show();
+        }
+
+        // حفظ تغييرات المستخدم
+        function saveUserChanges(userId) {
+            const user = users.find(u => u.id === userId);
+            if(!user) return;
+            
+            user.name = document.getElementById(`editUserName${userId}`).value;
+            user.email = document.getElementById(`editUserEmail${userId}`).value;
+            user.phone = document.getElementById(`editUserPhone${userId}`).value;
+            user.role = document.getElementById(`editUserRole${userId}`).value;
+            user.status = document.getElementById(`editUserStatus${userId}`).value;
+            
+            // جمع الصلاحيات
+            user.permissions = [];
+            if(document.getElementById(`editPermissionProducts${userId}`).checked) user.permissions.push('products');
+            if(document.getElementById(`editPermissionSales${userId}`).checked) user.permissions.push('sales');
+            if(document.getElementById(`editPermissionReports${userId}`).checked) user.permissions.push('reports');
+            
+            // تحديث الأحرف الأولى للصورة
+            user.avatar = getInitials(user.name);
+            
+            loadUsers();
+            updateStatistics();
+            
+            // إغلاق المودال
+            bootstrap.Modal.getInstance(document.getElementById('editUserModal')).hide();
+            
+            Swal.fire({
+                icon: 'success',
+                title: 'تم التحديث',
+                text: 'تم حفظ التغييرات بنجاح',
+                timer: 2000,
+                showConfirmButton: false
+            });
+        }
+
+        // تبديل حالة المستخدم
+        function toggleUserStatus(userId) {
+            const user = users.find(u => u.id === userId);
+            if(!user) return;
+            
+            user.status = user.status === 'active' ? 'inactive' : 'active';
+            loadUsers();
+            updateStatistics();
+            
+            Swal.fire({
+                icon: 'success',
+                title: 'تم التحديث',
+                text: `تم ${user.status === 'active' ? 'تفعيل' : 'تعطيل'} المستخدم`,
+                timer: 2000,
+                showConfirmButton: false
+            });
+        }
+
+        // حذف مستخدم
+        function deleteUser(userId) {
+            Swal.fire({
+                title: 'هل أنت متأكد؟',
+                text: "لن تتمكن من التراجع عن هذا الإجراء!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'نعم، احذفه!',
+                cancelButtonText: 'إلغاء'
+            }).then((result) => {
+                if(result.isConfirmed) {
+                    users = users.filter(u => u.id !== userId);
+                    loadUsers();
+                    updateStatistics();
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'تم الحذف',
+                        text: 'تم حذف المستخدم بنجاح',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                }
+            });
+        }
+
+        // عرض تفاصيل المستخدم
+        function viewUserDetails(userId) {
+            const user = users.find(u => u.id === userId);
+            if(!user) return;
+            
+            const permissionsList = user.permissions.map(p => {
+                switch(p) {
+                    case 'products': return '• إدارة المنتجات';
+                    case 'sales': return '• إدارة المبيعات';
+                    case 'reports': return '• عرض التقارير';
+                    case 'all': return '• جميع الصلاحيات';
+                    default: return `• ${p}`;
+                }
+            }).join('<br>');
+            
+            Swal.fire({
+                title: user.name,
+                html: `
+                    <div class="text-start">
+                        <p><strong>البريد الإلكتروني:</strong> ${user.email}</p>
+                        <p><strong>رقم الهاتف:</strong> ${user.phone}</p>
+                        <p><strong>الدور:</strong> ${getRoleBadge(user.role)}</p>
+                        <p><strong>الحالة:</strong> ${user.status === 'active' ? '<span class="badge bg-success">نشط</span>' : '<span class="badge bg-danger">غير نشط</span>'}</p>
+                        <p><strong>تاريخ الانضمام:</strong> ${user.joinDate}</p>
+                        <p><strong>الصلاحيات:</strong><br>${permissionsList || '• لا توجد صلاحيات خاصة'}</p>
+                    </div>
+                `,
+                icon: 'info',
+                confirmButtonText: 'تم'
+            });
+        }
+
+        // الحصول على الأحرف الأولى من الاسم
+        function getInitials(name) {
+            return name.split(' ').map(n => n[0]).join('').toUpperCase();
+        }
+
+        // تبديل الشريط الجانبي (للتجاوبية)
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        // إغلاق الشريط الجانبي عند النقر خارجيه
+        document.addEventListener('click', function(event) {
+            const sidebar = document.querySelector('.sidebar');
+            const toggleBtn = document.querySelector('.btn-primary[onclick="toggleSidebar()"]');
+            
+            if(window.innerWidth <= 992 && 
+               !sidebar.contains(event.target) && 
+               !toggleBtn.contains(event.target) && 
+               sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
